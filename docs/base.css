@@ -1,0 +1,796 @@
+/**
+ * base.css v1.0.0
+ * https://github.com/georapbox/base.css
+ *
+ * A lightweight, classless CSS stylesheet for styling native HTML elements
+ * with sensible defaults, light and dark themes, and no dependencies.
+ *
+ * Originally based on Water.css (https://github.com/kognise/water.css)
+ * and developed independently.
+ *
+ * Licensed under the MIT License.
+ * See LICENSE for copyright and license information.
+ */
+
+/* ==========================================================================
+ * Theme and custom properties
+ * ========================================================================== */
+
+html {
+  /* Layout */
+  --base-max-inline-size: 72rem;
+
+  /* Background colors */
+  --base-color-background-body: light-dark(#ffffff, #1c1e22);
+  --base-color-background-muted: light-dark(#eff0f3, #15171a);
+  --base-color-background-subtle: light-dark(#f7f8fa, #202328);
+  --base-color-background-surface: light-dark(#ffffff, #26292e);
+
+  /* Text colors */
+  --base-color-text: light-dark(#363940, #dbdde1);
+  --base-color-text-strong: light-dark(#1c1e22, #f5f5f5);
+  --base-color-text-muted: light-dark(#6b717c, #a4a8b0);
+
+  /* Border colors */
+  --base-color-border: light-dark(#e2e4e8, #34373d);
+
+  /* Form controls */
+  --base-color-input-background: light-dark(#ffffff, var(--base-color-background-muted));
+  --base-color-input-border: light-dark(#898f99, #6c737e);
+  --base-color-form-text: light-dark(#1c1e22, #f5f5f5);
+  --base-color-form-placeholder: light-dark(#717680, #a4a8b0);
+
+  /* Buttons */
+  --base-color-button-background: light-dark(#e6e8ed, #33363d);
+  --base-color-button-background-hover: light-dark(#d6dae1, #454951);
+  --base-color-button-background-active: light-dark(#c9ced7, #52565f);
+  --base-color-button-border: light-dark(#d0d4db, #494d55);
+
+  /* Text semantics */
+  --base-color-code-text: light-dark(#9a4e18, #ffbe85);
+  --base-color-variable-text: light-dark(#7c3bb5, #c4a2f5);
+  --base-color-mark-background: light-dark(#f5e56b, #efdb43);
+
+  /* Accent and interaction */
+  --base-color-accent: light-dark(#2563b8, #80b4ff);
+  --base-color-link-text: var(--base-color-accent);
+  --base-color-focus-outline: var(--base-color-accent);
+  --base-color-selection-background: color-mix(in srgb, var(--base-color-accent) 25%, var(--base-color-background-body));
+
+  /* Shape */
+  --base-border-radius: 0.375rem;
+
+  /* Misc */
+  --base-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='116.9' height='62.5' viewBox='0 0 116.9 62.5'%3E%3Cstyle%3Epath%7Bfill:%23161f27%7D@media(prefers-color-scheme:dark)%7Bpath%7Bfill:%23ffffff%7D%7D%3C/style%3E%3Cpath d='M115.3,1.6 C113.7,0 111.1,0 109.5,1.6 L58.5,52.7 L7.4,1.6 C5.8,0 3.2,0 1.6,1.6 C0,3.2 0,5.8 1.6,7.4 L55.5,61.3 C56.3,62.1 57.3,62.5 58.4,62.5 C59.4,62.5 60.5,62.1 61.3,61.3 L115.2,7.4 C116.9,5.8 116.9,3.2 115.3,1.6Z'/%3E%3C/svg%3E");
+
+  accent-color: var(--base-color-accent);
+  color-scheme: light dark;
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+/* ==========================================================================
+ * Document layout and selection
+ * ========================================================================== */
+
+:where(body) {
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  max-inline-size: var(--base-max-inline-size);
+  margin-block: 0;
+  margin-inline: auto;
+  padding-block: 1.25rem;
+  padding-inline: 1rem;
+  color: var(--base-color-text);
+  background-color: var(--base-color-background-body);
+  overflow-wrap: break-word;
+}
+
+::selection {
+  background-color: var(--base-color-selection-background);
+  color: var(--base-color-text);
+}
+
+/* ==========================================================================
+ * Typography
+ * ========================================================================== */
+
+:where(h1, h2, h3, h4, h5, h6) {
+  margin-block: 1.25rem 0.75rem;
+  color: var(--base-color-text-strong);
+  line-height: 1.3;
+}
+
+:where(h1, h2, h3, h4, h5, h6, b, strong, th, dt) {
+  font-weight: 600;
+}
+
+:where(p) {
+  text-wrap-style: pretty;
+}
+
+:where(sub, sup) {
+  line-height: 0;
+}
+
+/* ==========================================================================
+ * Quotations
+ * ========================================================================== */
+
+:where(q) {
+  font-style: italic;
+}
+
+:where(blockquote) {
+  border-inline-start: 0.25rem solid var(--base-color-accent);
+  margin-inline: 0;
+  padding-block: 0.5rem;
+  padding-inline: 1rem;
+  font-style: italic;
+}
+
+:where(blockquote > :first-child) {
+  margin-block-start: 0;
+}
+
+:where(blockquote > :last-child) {
+  margin-block-end: 0;
+}
+
+:where(blockquote > footer) {
+  font-style: normal;
+}
+
+:where(blockquote cite) {
+  font-style: normal;
+}
+
+/* ==========================================================================
+ * Text semantics
+ * ========================================================================== */
+
+:where(address) {
+  font-style: normal;
+}
+
+:where(mark) {
+  background-color: var(--base-color-mark-background);
+  border-radius: 0.125rem;
+  padding-inline: 0.125em;
+  color: #000000;
+}
+
+a > :where(code, strong) {
+  color: inherit;
+}
+
+:where(abbr[title]:not([title=''])) {
+  text-decoration: underline dotted;
+  text-underline-offset: 0.15em;
+  cursor: help;
+}
+
+/* ==========================================================================
+ * Forms and controls
+ * ========================================================================== */
+
+:where(button, select, input[type='submit'], input[type='reset'], input[type='button'], input[type='checkbox'], input[type='range'], input[type='radio']) {
+  cursor: pointer;
+}
+
+/* Control layout */
+
+:where(input:not([type='checkbox'], [type='radio'], [type='button'], [type='submit'], [type='reset']), select) {
+  display: block;
+}
+
+/* Shared control styles */
+
+:where(input, button, textarea, select) {
+  max-inline-size: 100%;
+  color: var(--base-color-form-text);
+  background-color: var(--base-color-input-background);
+  font-family: inherit;
+  font-size: inherit;
+  margin-block-end: 0.375rem;
+  padding-block: 0.625em;
+  padding-inline: 0.75em;
+  border: none;
+  border-radius: var(--base-border-radius);
+  outline: none;
+}
+
+/* Buttons */
+
+:where(button, input[type='submit'], input[type='reset'], input[type='button']) {
+  background-color: var(--base-color-button-background);
+  border: 1px solid var(--base-color-button-border);
+  padding-inline: 1.25em;
+  font-weight: 500;
+}
+
+@media (hover: hover) {
+  :where(button, input[type='submit'], input[type='reset'], input[type='button']):where(:hover:not(:disabled)) {
+    background-color: var(--base-color-button-background-hover);
+  }
+}
+
+:where(button, input[type='submit'], input[type='reset'], input[type='button']):where(:active:not(:disabled)) {
+  background-color: var(--base-color-button-background-active);
+}
+
+/* Color input */
+
+:where(input[type='color']) {
+  min-block-size: 2rem;
+  padding: 0.5em;
+  cursor: pointer;
+}
+
+/* Checkboxes and radio buttons */
+
+:where(input[type='checkbox'], input[type='radio']) {
+  width: 1em;
+  height: 1em;
+}
+
+:where(input[type='radio']) {
+  border-radius: 100%;
+}
+
+/* Input alignment and borders */
+
+:where(input) {
+  vertical-align: top;
+}
+
+:where(
+  input:not([type]),
+  input[type='text'],
+  input[type='url'],
+  input[type='email'],
+  input[type='number'],
+  input[type='password'],
+  input[type='search'],
+  input[type='date'],
+  input[type='datetime-local'],
+  input[type='time'],
+  input[type='week'],
+  input[type='month'],
+  input[type='tel'],
+  input[type='file'],
+  input[type='color'],
+  textarea,
+  select
+) {
+  border: 1px solid var(--base-color-input-border);
+}
+
+/* Labels */
+
+:where(label) {
+  vertical-align: middle;
+  margin-block-end: 0.25rem;
+  display: inline-block;
+}
+
+/* Native appearance */
+
+:where(input:not([type='checkbox'], [type='radio'], [type='range']), select, button, textarea) {
+  appearance: none;
+}
+
+/* Textareas */
+
+:where(textarea) {
+  display: block;
+  resize: vertical;
+}
+
+:where(textarea:not([cols])) {
+  inline-size: 100%;
+}
+
+:where(textarea:not([rows])) {
+  min-block-size: 2.5rem;
+  block-size: 8.75rem;
+}
+
+/* Selects */
+
+:where(select) {
+  padding-inline-end: 2.25em;
+  background-color: var(--base-color-input-background);
+  background-image: var(--base-select-arrow);
+  background-repeat: no-repeat;
+  background-size: 0.75em;
+  background-position: right 0.75em center;
+}
+
+:where(select:dir(rtl)) {
+  background-position: left 0.75em center;
+}
+
+:where(select[multiple], select[size]:not([size='1'], [size='0'], [size=''])) {
+  padding-inline-end: 0.75em;
+  background-image: none;
+  overflow-y: auto;
+}
+
+/* Focus, disabled states and placeholders */
+
+:where(input, select, button, textarea):where(:focus-visible) {
+  outline: 2px solid var(--base-color-focus-outline);
+}
+
+:where(input, select, button, textarea):where(:disabled) {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+::placeholder {
+  color: var(--base-color-form-placeholder);
+  opacity: 1;
+}
+
+/* Fieldsets and legends */
+
+:where(fieldset) {
+  min-inline-size: 0;
+  border: 1px solid var(--base-color-border);
+  border-radius: var(--base-border-radius);
+  margin-block: 0 0.75rem;
+  margin-inline: 0;
+  padding: 0.75rem;
+}
+
+:where(legend) {
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+/* Range inputs */
+
+:where(input[type='range']) {
+  margin-block: 0.625rem;
+  margin-inline: 0;
+  padding-block: 0.625rem;
+  padding-inline: 0;
+  background-color: transparent;
+}
+
+@media (forced-colors: none) {
+  :where(input[type='range']) {
+    appearance: none;
+  }
+
+  /* Chromium and WebKit */
+
+  :where(input[type='range'])::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 0.375rem;
+    border-radius: 9999px;
+    background-color: var(--base-color-input-border);
+  }
+
+  :where(input[type='range'])::-webkit-slider-thumb {
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-top: -0.375rem;
+    appearance: none;
+    border: 2px solid var(--base-color-background-body);
+    border-radius: 50%;
+    background-color: var(--base-color-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--base-color-input-border) 30%, transparent);
+  }
+
+  @media (hover: hover) {
+    :where(input[type='range']:not(:disabled):hover)::-webkit-slider-thumb {
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--base-color-input-border) 60%, transparent);
+    }
+  }
+
+  /* Firefox */
+
+  :where(input[type='range'])::-moz-range-track {
+    width: 100%;
+    height: 0.375rem;
+    border-radius: 9999px;
+    background-color: var(--base-color-input-border);
+  }
+
+  :where(input[type='range'])::-moz-range-thumb {
+    width: 1.125rem;
+    height: 1.125rem;
+    border: 2px solid var(--base-color-background-body);
+    border-radius: 50%;
+    background-color: var(--base-color-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--base-color-input-border) 30%, transparent);
+  }
+
+  @media (hover: hover) {
+    :where(input[type='range']:not(:disabled):hover)::-moz-range-thumb {
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--base-color-input-border) 60%, transparent);
+    }
+  }
+}
+
+/* File inputs */
+
+:where(input[type='file'])::file-selector-button {
+  border: 1px solid var(--base-color-button-border);
+  border-radius: var(--base-border-radius);
+  background-color: var(--base-color-button-background);
+  color: var(--base-color-form-text);
+  font: inherit;
+  font-weight: 500;
+  padding-block: 0.625em;
+  padding-inline: 1.25em;
+  margin-inline-end: 0.75em;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  :where(input[type='file']:not(:disabled))::file-selector-button:hover {
+    background-color: var(--base-color-button-background-hover);
+  }
+}
+
+:where(input[type='file']:not(:disabled))::file-selector-button:active {
+  background-color: var(--base-color-button-background-active);
+}
+
+:where(input[type='file']:disabled)::file-selector-button {
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+ * Progress and meter
+ * ========================================================================== */
+
+:where(progress, meter) {
+  max-inline-size: 100%;
+  block-size: 1rem;
+  vertical-align: middle;
+}
+
+/* ==========================================================================
+ * Links
+ * ========================================================================== */
+
+:where(a[href]) {
+  color: var(--base-color-link-text);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+@media (hover: hover) {
+  :where(a[href]:hover) {
+    color: color-mix(in srgb, var(--base-color-link-text) 70%, var(--base-color-text-strong));
+  }
+}
+
+:where(a:focus-visible) {
+  outline: 2px solid var(--base-color-focus-outline);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+ * Code and keyboard input
+ * ========================================================================== */
+
+:where(pre) {
+  overflow-x: auto;
+}
+
+:where(code, samp, time) {
+  background-color: var(--base-color-background-muted);
+  color: var(--base-color-code-text);
+  padding-block: 0.125em;
+  padding-inline: 0.25em;
+  border-radius: var(--base-border-radius);
+}
+
+:where(pre > code) {
+  padding: 0.75rem;
+  display: block;
+  overflow-x: auto;
+}
+
+:where(pre > code:empty) {
+  display: none;
+}
+
+:where(var) {
+  color: var(--base-color-variable-text);
+  font-style: normal;
+  font-family: monospace;
+}
+
+:where(kbd) {
+  background-color: var(--base-color-background-muted);
+  border: 1px solid var(--base-color-border);
+  border-radius: 0.125rem;
+  color: var(--base-color-text);
+  padding-block: 0.125em;
+  padding-inline: 0.25em;
+}
+
+/* ==========================================================================
+ * Media and figures
+ * ========================================================================== */
+
+:where(img, video, canvas) {
+  max-width: 100%;
+  height: auto;
+}
+
+:where(figure) {
+  margin-inline: 0;
+}
+
+:where(figcaption) {
+  margin-block-start: 0.5rem;
+  color: var(--base-color-text-muted);
+  font-size: 0.875em;
+}
+
+:where(audio, iframe) {
+  max-inline-size: 100%;
+}
+
+/* ==========================================================================
+ * Horizontal rules
+ * ========================================================================== */
+
+:where(hr) {
+  border: none;
+  border-block-start: 1px solid var(--base-color-border);
+}
+
+/* ==========================================================================
+ * Tables
+ * ========================================================================== */
+
+:where(table) {
+  border-collapse: collapse;
+  margin-block: 1em;
+  inline-size: 100%;
+  table-layout: fixed;
+}
+
+:where(table caption) {
+  text-align: start;
+}
+
+:where(td, th) {
+  padding: 0.375rem;
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+:where(thead) {
+  border-block-end: 1px solid var(--base-color-border);
+}
+
+:where(tfoot) {
+  border-block-start: 1px solid var(--base-color-border);
+}
+
+:where(tbody tr + tr) {
+  border-block-start: 1px solid var(--base-color-border);
+}
+
+:where(tbody tr:nth-child(even)) {
+  background-color: var(--base-color-background-muted);
+}
+
+/* ==========================================================================
+ * Details and summary
+ * ========================================================================== */
+
+:where(details) {
+  background-color: var(--base-color-background-subtle);
+  padding: 0.75rem;
+  margin-block: 1em;
+  margin-inline: 0;
+  border: 1px solid var(--base-color-border);
+  border-radius: var(--base-border-radius);
+  overflow: hidden;
+}
+
+:where(details:not([open]):has(> summary)) {
+  padding-block-end: 0;
+}
+
+:where(summary) {
+  display: list-item;
+  background-color: var(--base-color-background-muted);
+  padding: 0.75rem;
+  margin-block: -0.75rem 0;
+  margin-inline: -0.75rem;
+  cursor: pointer;
+  outline: none;
+}
+
+:where(details > :last-child) {
+  margin-block-end: 0;
+}
+
+:where(details[open] > summary) {
+  margin-block-end: 0.75rem;
+}
+
+:where(details > summary + *) {
+  margin-block-start: 0;
+}
+
+:where(summary)::marker {
+  color: var(--base-color-text);
+}
+
+:where(summary:focus-visible) {
+  outline: 2px solid var(--base-color-focus-outline);
+  outline-offset: -2px;
+}
+
+/* ==========================================================================
+ * Dialogs and popovers
+ * ========================================================================== */
+
+:where(dialog, [popover]) {
+  background-color: var(--base-color-background-subtle);
+  color: var(--base-color-text);
+  border-radius: var(--base-border-radius);
+  border: 1px solid var(--base-color-border);
+  padding: 1rem;
+}
+
+:where(dialog > header:first-child) {
+  background-color: var(--base-color-background-muted);
+  border-start-start-radius: var(--base-border-radius);
+  border-start-end-radius: var(--base-border-radius);
+  margin-block: -1rem 0.75rem;
+  margin-inline: -1rem;
+  padding-block: 0.75rem;
+  padding-inline: 1rem;
+}
+
+:where(dialog > footer:last-child) {
+  background-color: var(--base-color-background-muted);
+  border-end-start-radius: var(--base-border-radius);
+  border-end-end-radius: var(--base-border-radius);
+  margin-block: 0.75rem -1rem;
+  margin-inline: -1rem;
+  padding-block: 0.75rem;
+  padding-inline: 1rem;
+}
+
+:where(dialog)::backdrop {
+  background-color: rgb(0 0 0 / 70%);
+}
+
+/* Scroll containment */
+/* https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/prevent-page-scroll-under-modal-dialog */
+
+:where(dialog:modal),
+:where(dialog:modal)::backdrop {
+  overscroll-behavior: contain;
+}
+
+:where(dialog:modal)::backdrop {
+  overflow: hidden;
+}
+
+/* Dialog transitions */
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(dialog)::backdrop {
+    opacity: 0;
+  }
+
+  :where(dialog[open])::backdrop {
+    opacity: 1;
+  }
+
+  :where(dialog),
+  :where(dialog)::backdrop {
+    transition-duration: 0.3s;
+    transition-behavior: allow-discrete;
+  }
+
+  :where(dialog) {
+    transition-property: transform, opacity, display, overlay;
+  }
+
+  :where(dialog)::backdrop {
+    transition-property: opacity, display, overlay;
+  }
+
+  /* 2. EXIT STATE */
+  :where(dialog) {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+
+  /* 1. IS-OPEN STATE */
+  :where(dialog[open]) {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  /* 0. BEFORE-OPEN STATE */
+  @starting-style {
+    :where(dialog[open]) {
+      transform: scale(0.95);
+      opacity: 0;
+    }
+
+    :where(dialog[open])::backdrop {
+      opacity: 0;
+    }
+  }
+}
+
+/* ==========================================================================
+ * Forced colors
+ * ========================================================================== */
+
+@media (forced-colors: active) {
+  :where(input, select, button, textarea):where(:disabled) {
+    opacity: 1;
+  }
+
+  :where(input[type='file']:disabled) {
+    color: GrayText;
+    border-color: GrayText;
+  }
+
+  :where(select) {
+    appearance: auto;
+    background-image: none;
+    padding-inline-end: 0.75em;
+  }
+}
+
+/* ==========================================================================
+ * Print
+ * ========================================================================== */
+
+@media print {
+  html {
+    color-scheme: light;
+  }
+
+  :where(body, pre, code, summary, details, button, input, textarea) {
+    background-color: #ffffff;
+  }
+
+  :where(button, input, textarea) {
+    border: 1px solid #000000;
+  }
+
+  :where(body, h1, h2, h3, h4, h5, h6, pre, code, button, input, textarea, footer, summary, strong) {
+    color: #000000;
+  }
+
+  :where(summary)::marker {
+    color: #000000;
+  }
+
+  :where(tbody tr:nth-child(even)) {
+    background-color: #f2f2f2;
+  }
+
+  :where(a[href]) {
+    color: #0000ff;
+    text-decoration: underline;
+  }
+}

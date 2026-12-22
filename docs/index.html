@@ -2,24 +2,23 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>&lt;clipboard-copy&gt;</title>
   <meta name="description" content="A custom element that implements the Clipboard API to copy text content from elements or input values to the clipboard.">
   <meta name="color-scheme" content="light dark">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-  <link rel="stylesheet" href="lib/highlight/highlight-github.css">
-  <link rel="stylesheet" href="css/water.css">
-  <link rel="stylesheet" href="css/main.css">
-  <script type="module" src="js/main.js"></script>
-  <script src="lib/highlight/highlight.min.js" defer></script>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./lib/highlight/highlight-github.css">
+  <link rel="stylesheet" href="./base.css">
+  <link rel="stylesheet" href="./demo.css">
+  <script type="module" src="./demo.js"></script>
+  <script src="./lib/highlight/highlight.min.js" defer></script>
   <script>document.addEventListener('DOMContentLoaded', () => hljs.highlightAll());</script>
 </head>
 <body>
   <noscript>
     <div class="noscript-banner">
-      This page requires JavaScript to work properly.
-      Please enable JavaScript in your browser settings.
+      <span aria-hidden="true">⚠</span>
+      This demo requires JavaScript to work properly.
     </div>
   </noscript>
 
@@ -30,23 +29,48 @@
     <p><a href="https://github.com/georapbox/clipboard-copy-element" target="_blank" rel="noreferrer noopener">Source code & documentation</a></p>
   </div>
 
-  <h2>Demos</h2>
+  <h2>Examples</h2>
 
-  <h3>Using the <code>value</code> attribute:</h3>
+  <details open>
+    <summary>Table of contents</summary>
+    <ol class="table-of-contents">
+      <li><a href="#example-value">Copy from value attribute</a></li>
+      <li><a href="#example-text-content">Copy text content</a></li>
+      <li><a href="#example-anchor">Copy URL from anchor</a></li>
+      <li><a href="#example-input">Copy value from input</a></li>
+      <li><a href="#example-textarea">Copy value from textarea</a></li>
+    </ol>
+  </details>
+
+  <p class="console-notice">
+    <strong>Browser console</strong>
+    Open your browser's developer console to inspect the
+    <code>clipboard-copy-success</code> and
+    <code>clipboard-copy-error</code> events and their details.
+  </p>
+
+  <!-- ✦✦✦ 🧩 DEMO: Copy from value attribute ✦✦✦ -->
+  <h3 id="example-value">Copy from value attribute</h3>
+  <p>
+    Use the <code>value</code> attribute to specify the text to be copied directly.
+  </p>
 
   <div class="card">
     <div class="demo-section">
       <clipboard-copy value="Copy from value attribute"></clipboard-copy>
     </div>
 
-    <textarea placeholder="Paste here"></textarea>
+    <textarea rows="2" aria-label="Paste copied text here" placeholder="Paste here"></textarea>
 
     <pre class="language-html"><code>&lt;clipboard-copy value="Copy from value attribute"&gt;&lt;/clipboard-copy&gt;</code></pre>
-
-    <pre class="no-highlight"><code></code></pre>
   </div>
 
-  <h3>Using the <code>from</code> attribute:</h3>
+  <!-- ✦✦✦ 🧩 DEMO: Copy text content ✦✦✦ -->
+  <h3 id="example-text-content">Copy text content</h3>
+  <p>
+    Use the <code>from</code> attribute with a CSS selector to copy
+    the text content of another element.
+  </p>
 
   <div class="card">
     <div class="demo-section">
@@ -54,13 +78,18 @@
       <span data-element="span">Copy text content from span element</span>
     </div>
 
-    <textarea placeholder="Paste here"></textarea>
+    <textarea rows="2" aria-label="Paste copied text here" placeholder="Paste here"></textarea>
 
     <pre class="language-html"><code>&lt;clipboard-copy from="[data-element='span']"&gt;&lt;/clipboard-copy&gt;
 &lt;span data-element="span"&gt;Copy text content from span element&lt;/span&gt;</code></pre>
-
-    <pre class="no-highlight"><code></code></pre>
   </div>
+
+  <!-- ✦✦✦ 🧩 DEMO: Copy URL from anchor ✦✦✦ -->
+  <h3 id="example-anchor">Copy URL from anchor</h3>
+  <p>
+    When the <code>from</code> attribute targets an anchor element,
+    its URL is copied instead of its text content.
+  </p>
 
   <div class="card">
     <div class="demo-section">
@@ -68,40 +97,48 @@
       <a id="anchor" href="https://github.com" target="_blank" rel="noreferrer noopener">Copy href from anchor element</a>
     </div>
 
-    <textarea placeholder="Paste here"></textarea>
+    <textarea rows="2" aria-label="Paste copied text here" placeholder="Paste here"></textarea>
 
     <pre class="language-html"><code>&lt;clipboard-copy from="#anchor"&gt;&lt;/clipboard-copy&gt;
 &lt;a id="anchor" href="https://github.com"&gt;Copy href from anchor element&lt;/a&gt;</code></pre>
-
-    <pre class="no-highlight"><code></code></pre>
   </div>
+
+  <!-- ✦✦✦ 🧩 DEMO: Copy value from input ✦✦✦ -->
+  <h3 id="example-input">Copy value from input</h3>
+  <p>
+    Use the <code>from</code> attribute to copy the current value
+    of an input element.
+  </p>
 
   <div class="card">
     <div class="demo-section">
       <clipboard-copy from="input[type='text']"></clipboard-copy>
-      <input value="Copy value from input element" type="text" style="flex: 1;">
+      <input value="Copy value from input element" type="text">
     </div>
 
-    <textarea placeholder="Paste here"></textarea>
+    <textarea rows="2" aria-label="Paste copied text here" placeholder="Paste here"></textarea>
 
     <pre class="language-html"><code>&lt;clipboard-copy from="input[type='text']"&gt;&lt;/clipboard-copy&gt;
 &lt;input value="Copy value from input element" type="text"&gt;</code></pre>
-
-    <pre class="no-highlight"><code></code></pre>
   </div>
+
+  <!-- ✦✦✦ 🧩 DEMO: Copy value from textarea ✦✦✦ -->
+  <h3 id="example-textarea">Copy value from textarea</h3>
+  <p>
+    Use the <code>from</code> attribute to copy the current value
+    of a textarea element.
+  </p>
 
   <div class="card">
     <div class="demo-section">
       <clipboard-copy from=".my-textarea"></clipboard-copy>
-      <textarea class="my-textarea">Copy value from textarea element</textarea>
+      <textarea class="my-textarea" rows="3">Copy value from textarea element</textarea>
     </div>
 
-    <textarea placeholder="Paste here"></textarea>
+    <textarea rows="2" aria-label="Paste copied text here" placeholder="Paste here"></textarea>
 
     <pre class="language-html"><code>&lt;clipboard-copy from=".my-textarea"&gt;&lt;/clipboard-copy&gt;
 &lt;textarea class="my-textarea"&gt;Copy value from textarea element&lt;/textarea&gt;</code></pre>
-
-    <pre class="no-highlight"><code></code></pre>
   </div>
 
   <h2>License</h2>
