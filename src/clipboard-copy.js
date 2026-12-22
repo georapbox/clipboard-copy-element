@@ -1,16 +1,5 @@
 // @ts-check
 
-/**
- * Represents a value that may be of type T, or null.
- *
- * @template T
- * @typedef {T | null} Nullable
- */
-
-const COMPONENT_NAME = 'clipboard-copy';
-const DEFAULT_FEEDBACK_DURATION = 1000;
-const SUCCESS_STATUS = 'success';
-const ERROR_STATUS = 'error';
 const template = document.createElement('template');
 
 const styles = /* css */ `
@@ -25,72 +14,63 @@ template.innerHTML = /* html */ `
   <style>${styles}</style>
   <button type="button" part="button">
     <slot name="copy">Copy</slot>
-    <slot name="success" hidden>Copied!</slot>
-    <slot name="error" hidden>Error</slot>
+    <slot name="success" hidden>Copied</slot>
+    <slot name="error" hidden>Failed</slot>
   </button>
 `;
 
 /**
- * @summary A custom element for copying text to the clipboard.
- * @documentation https://github.com/georapbox/clipboard-copy-element#readme
+ * A custom element for copying text to the clipboard using the Clipboard API.
+ * Supports copying a directly provided value or content from another element,
+ * with customizable visual feedback for successful and failed operations.
  *
- * @tagname clipboard-copy - This is the default tag name, unless overridden by the `defineCustomElement` method.
+ * @see https://github.com/georapbox/clipboard-copy-element#readme
+ *
+ * @tagname clipboard-copy
  * @extends HTMLElement
  *
- * @property {string} value - The value to be copied to clipboard.
- * @property {string} from - The CSS selector of the element to copy from.
- * @property {boolean} disabled - Whether the copy to clipboard button is disabled.
- * @property {number} feedbackDuration - The duration for displaying the success or error status.
+ * @slot copy - Content displayed inside the button in its initial state. Defaults to "Copy".
+ * @slot success - Content displayed inside the button after a successful copy operation. Defaults to "Copied".
+ * @slot error - Content displayed inside the button after a failed copy operation. Defaults to "Failed".
  *
- * @attribute {string} value - Reflects the value property.
- * @attribute {string} from - Reflects the from property.
- * @attribute {boolean} disabled - Reflects the disabled property.
- * @attribute {number} feedback-duration - Reflects the feedbackDuration property.
+ * @csspart button - The internal button that triggers the copy operation.
+ * @csspart button--success - The internal button while success feedback is displayed.
+ * @csspart button--error - The internal button while error feedback is displayed.
+ * @csspart button--disabled - The internal button when the component is disabled.
  *
- * @slot copy - The default slot for the copy button.
- * @slot success - The slot for the success status message.
- * @slot error - The slot for the error status message.
- *
- * @csspart button - The button element.
- * @csspart button--success - The button element when the copy operation is successful.
- * @csspart button--error - The button element when the copy operation fails.
- * @csspart button--disabled - The button element when the disabled attribute is set.
- *
- * @fires clipboard-copy-success - Dispatched when the copy operation is successful.
- * @fires clipboard-copy-error - Dispatched when the copy operation fails.
- *
- * @method defineCustomElement - Static method. Defines a custom element with the given name.
+ * @event {CustomEvent<{ value: string }>} clipboard-copy-success - Dispatched after text has been successfully copied to the clipboard.
+ * @event {CustomEvent<{ error: unknown }>} clipboard-copy-error - Dispatched when an error occurs during the copy operation.
  */
-class ClipboardCopy extends HTMLElement {
+export class ClipboardCopy extends HTMLElement {
   /** @type {ReturnType<typeof setTimeout> | undefined} */
   #timeout = void 0;
 
-  /** @type {Nullable<HTMLButtonElement>} */
+  /** @type {HTMLButtonElement | null} */
   #buttonEl = null;
 
-  /** @type {Nullable<HTMLSlotElement>} */
+  /** @type {HTMLSlotElement | null} */
   #copySlot = null;
 
-  /** @type {Nullable<HTMLSlotElement>} */
+  /** @type {HTMLSlotElement | null} */
   #successSlot = null;
 
-  /** @type {Nullable<HTMLSlotElement>} */
+  /** @type {HTMLSlotElement | null} */
   #errorSlot = null;
 
   constructor() {
     super();
 
-    if (!this.shadowRoot) {
-      const shadowRoot = this.attachShadow({ mode: 'open' });
+    let shadowRoot = this.shadowRoot;
+
+    if (!shadowRoot) {
+      shadowRoot = this.attachShadow({ mode: 'open' });
       shadowRoot.appendChild(template.content.cloneNode(true));
     }
 
-    if (this.shadowRoot) {
-      this.#buttonEl = this.shadowRoot.querySelector('button');
-      this.#copySlot = this.shadowRoot.querySelector('slot[name="copy"]');
-      this.#successSlot = this.shadowRoot.querySelector('slot[name="success"]');
-      this.#errorSlot = this.shadowRoot.querySelector('slot[name="error"]');
-    }
+    this.#buttonEl = shadowRoot.querySelector('button');
+    this.#copySlot = shadowRoot.querySelector('slot[name="copy"]');
+    this.#successSlot = shadowRoot.querySelector('slot[name="success"]');
+    this.#errorSlot = shadowRoot.querySelector('slot[name="error"]');
   }
 
   static get observedAttributes() {
@@ -101,8 +81,8 @@ class ClipboardCopy extends HTMLElement {
    * Lifecycle method that is called when attributes are changed, added, removed, or replaced.
    *
    * @param {string} name - The name of the attribute.
-   * @param {string} oldValue - The old value of the attribute.
-   * @param {string} newValue - The new value of the attribute.
+   * @param {string | null} oldValue - The old value of the attribute.
+   * @param {string | null} newValue - The new value of the attribute.
    */
   attributeChangedCallback(name, oldValue, newValue) {
     if (name === 'disabled' && oldValue !== newValue) {
@@ -115,6 +95,93 @@ class ClipboardCopy extends HTMLElement {
         }
       }
     }
+  }
+
+  /**
+   * The text to copy to the clipboard. Takes precedence over `from`
+   * when a non-empty value is provided.
+   *
+   * @type {string}
+   * @attribute value
+   * @reflect
+   * @default ''
+   */
+  get value() {
+    return this.getAttribute('value') || '';
+  }
+
+  set value(value) {
+    this.setAttribute('value', value != null ? value.toString() : value);
+  }
+
+  /**
+   * A CSS selector identifying the source element from which to copy content.
+   * Used when `value` is empty.
+   *
+   * The selector is resolved within the same document or shadow root
+   * as the component.
+   *
+   * For input, textarea, and select elements, copies their current value.
+   * For select elements with multiple selections, copies the value of
+   * the first selected option.
+   * For anchor elements with an `href` attribute, copies their resolved URL.
+   * For all other elements, copies their text content.
+   *
+   * @type {string}
+   * @attribute from
+   * @reflect
+   * @default ''
+   */
+  get from() {
+    return this.getAttribute('from') || '';
+  }
+
+  set from(value) {
+    this.setAttribute('from', value != null ? value.toString() : value);
+  }
+
+  /**
+   * Disables the component, preventing the user from triggering a copy operation.
+   *
+   * @type {boolean}
+   * @attribute disabled
+   * @reflect
+   * @default false
+   */
+  get disabled() {
+    return this.hasAttribute('disabled');
+  }
+
+  set disabled(value) {
+    this.toggleAttribute('disabled', !!value);
+  }
+
+  /**
+   * The duration, in milliseconds, for which success or error feedback
+   * is displayed before the button returns to its initial state.
+   * Clicking the button while feedback is displayed has no effect.
+   * Set to 0 to disable visual feedback.
+   * Invalid, negative, or non-finite values fall back to the default duration.
+   *
+   * @type {number}
+   * @attribute feedback-duration
+   * @reflect
+   * @default 1000
+   */
+  get feedbackDuration() {
+    const value = this.getAttribute('feedback-duration');
+
+    if (value === null || value.trim() === '') {
+      return 1000;
+    }
+
+    const duration = Number(value);
+
+    return Number.isFinite(duration) && duration >= 0 ? duration : 1000;
+  }
+
+  set feedbackDuration(value) {
+    this.setAttribute('feedback-duration', value != null ? value.toString() : value);
   }
 
   /**
@@ -137,69 +204,15 @@ class ClipboardCopy extends HTMLElement {
 
     // `disconnectedCallback` is also called when the element is moved to a different document,
     // via `Document: adoptNode()` method, therefore we reset the component to its initial state.
-    this.#forceResetStatus();
+    this.#resetFeedback();
   }
 
   /**
-   * The value to be copied to clipboard.
-   *
-   * @type {string}
-   * @attribute value - Reflects the value property.
+   * Resolves the text to copy from `value` or the source element
+   * identified by `from`, writes it to the clipboard, and handles
+   * the resulting feedback state and event dispatch.
    */
-  get value() {
-    return this.getAttribute('value') || '';
-  }
-
-  set value(value) {
-    this.setAttribute('value', value != null ? value.toString() : value);
-  }
-
-  /**
-   * The CSS selector of the element to copy from.
-   *
-   * @type {string}
-   * @attribute from - Reflects the from property.
-   */
-  get from() {
-    return this.getAttribute('from') || '';
-  }
-
-  set from(value) {
-    this.setAttribute('from', value != null ? value.toString() : value);
-  }
-
-  /**
-   * Whether the copy to clipboard button is disabled.
-   *
-   * @type {boolean}
-   * @attribute disabled - Reflects the disabled property.
-   */
-  get disabled() {
-    return this.hasAttribute('disabled');
-  }
-
-  set disabled(value) {
-    this.toggleAttribute('disabled', !!value);
-  }
-
-  /**
-   * The duration for displaying the success or error status.
-   *
-   * @type {number}
-   * @attribute feedback-duration - Reflects the feedbackDuration property.
-   */
-  get feedbackDuration() {
-    return Number(this.getAttribute('feedback-duration')) || DEFAULT_FEEDBACK_DURATION;
-  }
-
-  set feedbackDuration(value) {
-    this.setAttribute('feedback-duration', value != null ? value.toString() : value);
-  }
-
-  /**
-   * Copies the value to the clipboard and handles success or error states.
-   */
-  async #copy() {
+  async #copyToClipboard() {
     if (!this.value && !this.from) {
       return;
     }
@@ -210,12 +223,9 @@ class ClipboardCopy extends HTMLElement {
       if (this.value) {
         copyValue = this.value;
       } else if (this.from) {
-        const root =
-          'getRootNode' in Element.prototype
-            ? this.#buttonEl?.getRootNode({ composed: true })
-            : this.#buttonEl?.ownerDocument;
+        const root = this.getRootNode();
 
-        if (!root || !(root instanceof Document || root instanceof ShadowRoot)) {
+        if (!(root instanceof Document || root instanceof ShadowRoot)) {
           return;
         }
 
@@ -225,7 +235,11 @@ class ClipboardCopy extends HTMLElement {
           return;
         }
 
-        if (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement) {
+        if (
+          element instanceof HTMLInputElement ||
+          element instanceof HTMLTextAreaElement ||
+          element instanceof HTMLSelectElement
+        ) {
           copyValue = element.value;
         } else if (element instanceof HTMLAnchorElement && element.hasAttribute('href')) {
           copyValue = element.href;
@@ -236,30 +250,17 @@ class ClipboardCopy extends HTMLElement {
 
       await navigator.clipboard.writeText(copyValue);
 
-      this.#showStatus(SUCCESS_STATUS);
-
-      this.dispatchEvent(
-        new CustomEvent(`${COMPONENT_NAME}-success`, {
-          bubbles: true,
-          composed: true,
-          detail: { value: copyValue }
-        })
-      );
+      this.#showFeedback('success');
+      this.#emit('clipboard-copy-success', { value: copyValue });
     } catch (error) {
-      this.#showStatus(ERROR_STATUS);
-
-      this.dispatchEvent(
-        new CustomEvent(`${COMPONENT_NAME}-error`, {
-          bubbles: true,
-          composed: true,
-          detail: { error }
-        })
-      );
+      this.#showFeedback('error');
+      this.#emit('clipboard-copy-error', { error });
     }
   }
 
   /**
-   * Handles the button click event.
+   * Handles clicks on the internal button, triggering a copy operation
+   * unless the component is disabled or feedback is currently displayed.
    *
    * @param {MouseEvent} evt - The click event.
    */
@@ -270,58 +271,58 @@ class ClipboardCopy extends HTMLElement {
       return;
     }
 
-    this.#copy();
+    this.#copyToClipboard();
   };
 
   /**
-   * Displays the success or error status.
+   * Displays success or error feedback by updating slot visibility
+   * and CSS parts, and schedules a reset to the initial state.
+   * Does nothing when the feedback duration is zero.
    *
-   * @param {string} status - The status to display.
+   * @param {'success' | 'error'} status - The feedback status to display.
    */
-  #showStatus(status) {
+  #showFeedback(status) {
+    const duration = this.feedbackDuration;
+
+    if (duration === 0) {
+      return;
+    }
+
     if (this.#copySlot) {
       this.#copySlot.hidden = true;
     }
 
     if (this.#successSlot) {
-      this.#successSlot.hidden = status !== SUCCESS_STATUS;
+      this.#successSlot.hidden = status !== 'success';
     }
 
     if (this.#errorSlot) {
-      this.#errorSlot.hidden = status !== ERROR_STATUS;
+      this.#errorSlot.hidden = status !== 'error';
     }
 
     this.#buttonEl?.part.remove('button--success');
     this.#buttonEl?.part.remove('button--error');
     this.#buttonEl?.part.add(`button--${status}`);
 
-    this.#timeout && clearTimeout(this.#timeout);
+    if (this.#timeout) {
+      clearTimeout(this.#timeout);
+    }
 
     this.#timeout = setTimeout(() => {
-      if (this.#copySlot) {
-        this.#copySlot.hidden = false;
-      }
-
-      if (this.#successSlot) {
-        this.#successSlot.hidden = true;
-      }
-
-      if (this.#errorSlot) {
-        this.#errorSlot.hidden = true;
-      }
-
-      this.#buttonEl?.part.remove(`button--${status}`);
-
-      this.#timeout = void 0;
-    }, this.feedbackDuration);
+      this.#resetFeedback();
+    }, duration);
   }
 
   /**
-   * Resets the status to the initial state.
-   * Clears the feedback timeout, hides the success or error slots and shows the copy slot.
+   * Restores the initial visual state by clearing the feedback timeout,
+   * showing the copy slot, hiding the feedback slots, and removing
+   * the status-specific CSS parts.
    */
-  #forceResetStatus() {
-    this.#timeout && clearTimeout(this.#timeout);
+  #resetFeedback() {
+    if (this.#timeout) {
+      clearTimeout(this.#timeout);
+    }
+
     this.#timeout = void 0;
 
     if (this.#copySlot) {
@@ -341,19 +342,37 @@ class ClipboardCopy extends HTMLElement {
   }
 
   /**
-   * This is to safe guard against cases where, for instance, a framework may have added the element to the page and set a
-   * value on one of its properties, but lazy loaded its definition. Without this guard, the upgraded element would miss that
-   * property and the instance property would prevent the class property setter from ever being called.
+   * Dispatches an event, using CustomEvent when detail is provided.
    *
-   * https://developers.google.com/web/fundamentals/web-components/best-practices#lazy-properties
+   * @template T
+   * @param {string} type - The event type.
+   * @param {T} [detail] - Optional event detail.
+   * @param {{ cancelable?: boolean }} [options] - Event options.
+   * @returns {boolean} Whether the event was not canceled.
+   */
+  #emit(type, detail, { cancelable = false } = {}) {
+    const options = { bubbles: true, composed: true, cancelable };
+    const event = detail === undefined ? new Event(type, options) : new CustomEvent(type, { ...options, detail });
+    return this.dispatchEvent(event);
+  }
+
+  /**
+   * Re-applies a property value that may have been set on the element
+   * instance before the custom element was defined.
    *
-   * @param {'value' | 'from' | 'disabled' | 'feedbackDuration'} prop - The property to upgrade.
+   * This handles cases where a framework sets a property on the element
+   * before its definition is loaded. Without this step, the own property
+   * on the instance would shadow the class setter and prevent it from
+   * running after upgrade.
+   *
+   * @see https://web.dev/articles/custom-elements-best-practices#make_properties_lazy
+   *
+   * @param {'value' | 'from' | 'disabled' | 'feedbackDuration'} prop - The property name to upgrade.
    */
   #upgradeProperty(prop) {
-    /** @type {any} */
-    const instance = this;
+    const instance = /** @type {HTMLElement & Record<string, unknown>} */ (this);
 
-    if (Object.prototype.hasOwnProperty.call(instance, prop)) {
+    if (Object.hasOwn(instance, prop)) {
       const value = instance[prop];
       delete instance[prop];
       instance[prop] = value;
@@ -361,19 +380,21 @@ class ClipboardCopy extends HTMLElement {
   }
 
   /**
-   * Defines a custom element with the given name.
-   * The name must contain a dash (-).
+   * Registers the custom element in the specified registry, unless already defined.
    *
-   * @param {string} [elementName='clipboard-copy'] - The name of the custom element.
-   * @example
-   *
-   * ClipboardCopy.defineCustomElement('my-clipboard-copy');
+   * @param {{ prefix?: string, registry?: CustomElementRegistry }} [options] - Registration options.
    */
-  static defineCustomElement(elementName = COMPONENT_NAME) {
-    if (typeof window !== 'undefined' && !window.customElements.get(elementName)) {
-      window.customElements.define(elementName, ClipboardCopy);
+  static define(options = {}) {
+    const { prefix = '', registry = globalThis.customElements } = options;
+
+    if (!registry) {
+      return;
+    }
+
+    const tagName = prefix ? `${prefix}-clipboard-copy` : 'clipboard-copy';
+
+    if (!registry.get(tagName)) {
+      registry.define(tagName, this);
     }
   }
 }
-
-export { ClipboardCopy };

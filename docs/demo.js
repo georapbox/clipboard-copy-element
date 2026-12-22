@@ -9,9 +9,12 @@ document.querySelectorAll('.card').forEach(el => {
   );
 });
 
-const url = window.location.href;
-const isLocalhost = url.includes('127.0.0.1') || url.includes('localhost');
-const componentUrl = isLocalhost ? '../dist/clipboard-copy-defined.js' : './lib/clipboard-copy-defined.js';
+const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
+const basePath = isLocal ? '..' : '.';
+const componentUrl = `${basePath}/dist/clipboard-copy.js`;
+
+const { ClipboardCopy } = await import(componentUrl);
+ClipboardCopy.define();
 
 await import(componentUrl);
 

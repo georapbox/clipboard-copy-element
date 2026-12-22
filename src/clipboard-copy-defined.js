@@ -1,5 +1,5 @@
 import { ClipboardCopy } from './clipboard-copy.js';
 
-ClipboardCopy.defineCustomElement();
+ClipboardCopy.define();
 
 export { ClipboardCopy };
