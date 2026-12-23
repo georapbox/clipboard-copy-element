@@ -2,6 +2,12 @@
   --base-max-inline-size: 64rem;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 *,
 *::before,
 *::after {
@@ -120,9 +126,6 @@
 
 .card pre {
   margin: 0.75rem 0 0 0;
-  overflow: auto;
-  border-radius: var(--base-border-radius);
-  border: 1px solid var(--base-color-border);
 }
 
 .back-top {

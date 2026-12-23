@@ -1,17 +1,21 @@
 // @ts-check
 
-const template = document.createElement('template');
+const html = String.raw;
+const css = String.raw;
 
-const styles = /* css */ `
+const stylesheet = new CSSStyleSheet();
+
+stylesheet.replaceSync(css`
   :host([hidden]),
   [hidden],
   ::slotted([hidden]) {
     display: none !important;
   }
-`;
+`);
 
-template.innerHTML = /* html */ `
-  <style>${styles}</style>
+const template = document.createElement('template');
+
+template.innerHTML = html`
   <button type="button" part="button">
     <slot name="copy">Copy</slot>
     <slot name="success" hidden>Copied</slot>
@@ -64,6 +68,7 @@ export class ClipboardCopy extends HTMLElement {
 
     if (!shadowRoot) {
       shadowRoot = this.attachShadow({ mode: 'open' });
+      shadowRoot.adoptedStyleSheets = [stylesheet];
       shadowRoot.appendChild(template.content.cloneNode(true));
     }
 

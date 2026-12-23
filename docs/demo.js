@@ -1,3 +1,5 @@
+window.hljs.highlightAll();
+
 document.querySelectorAll('h3[id^="example-"]').forEach((el, index) => {
   el.insertAdjacentHTML('afterbegin', `<a href="#${el.getAttribute('id')}">#</a> Example ${index + 1} - `);
 });

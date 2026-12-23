@@ -18,6 +18,48 @@ describe('clipboard-copy', () => {
       expect(() => ClipboardCopy.define()).to.not.throw();
       sinon.assert.notCalled(defineSpy);
     });
+
+    it('registers the custom element with a prefix without redefining it', () => {
+      class PrefixedClipboardCopy extends ClipboardCopy {}
+
+      const defineSpy = sinon.spy(window.customElements, 'define');
+
+      PrefixedClipboardCopy.define({ prefix: 'test' });
+
+      expect(customElements.get('test-clipboard-copy')).to.equal(PrefixedClipboardCopy);
+      sinon.assert.calledOnceWithExactly(defineSpy, 'test-clipboard-copy', PrefixedClipboardCopy);
+
+      PrefixedClipboardCopy.define({ prefix: 'test' });
+
+      sinon.assert.calledOnce(defineSpy);
+    });
+
+    it('registers the custom element in a custom registry', function () {
+      let registry;
+
+      try {
+        registry = new CustomElementRegistry();
+      } catch {
+        // Skip browsers without support for scoped custom element registries.
+        this.skip();
+      }
+
+      ClipboardCopy.define({ prefix: 'scoped', registry });
+
+      expect(registry.get('scoped-clipboard-copy')).to.equal(ClipboardCopy);
+      expect(customElements.get('scoped-clipboard-copy')).to.be.undefined;
+    });
+  });
+
+  describe('styles', () => {
+    it('shares the same stylesheet across instances', async () => {
+      const first = await fixture(html`<clipboard-copy></clipboard-copy>`);
+      const second = await fixture(html`<clipboard-copy></clipboard-copy>`);
+
+      expect(first.shadowRoot.adoptedStyleSheets).to.have.lengthOf(1);
+      expect(second.shadowRoot.adoptedStyleSheets).to.have.lengthOf(1);
+      expect(first.shadowRoot.adoptedStyleSheets[0]).to.equal(second.shadowRoot.adoptedStyleSheets[0]);
+    });
   });
 
   describe('accessibility', () => {
