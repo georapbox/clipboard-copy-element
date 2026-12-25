@@ -1,11 +1,8 @@
 // @ts-check
 
-const html = String.raw;
-const css = String.raw;
-
 const stylesheet = new CSSStyleSheet();
 
-stylesheet.replaceSync(css`
+stylesheet.replaceSync(/* css */ `
   :host([hidden]),
   [hidden],
   ::slotted([hidden]) {
@@ -15,7 +12,7 @@ stylesheet.replaceSync(css`
 
 const template = document.createElement('template');
 
-template.innerHTML = html`
+template.innerHTML = /* html */ `
   <button type="button" part="button">
     <slot name="copy">Copy</slot>
     <slot name="success" hidden>Copied</slot>
