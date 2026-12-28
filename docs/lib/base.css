@@ -29,7 +29,7 @@ html {
   /* Text colors */
   --base-color-text: light-dark(#363940, #dbdde1);
   --base-color-text-strong: light-dark(#1c1e22, #f5f5f5);
-  --base-color-text-muted: light-dark(#6b717c, #a4a8b0);
+  --base-color-text-muted: light-dark(#656b76, #a4a8b0);
 
   /* Border colors */
   --base-color-border: light-dark(#e2e4e8, #34373d);
@@ -38,7 +38,7 @@ html {
   --base-color-input-background: light-dark(#ffffff, var(--base-color-background-muted));
   --base-color-input-border: light-dark(#898f99, #6c737e);
   --base-color-form-text: light-dark(#1c1e22, #f5f5f5);
-  --base-color-form-placeholder: light-dark(#717680, #a4a8b0);
+  --base-color-form-placeholder: light-dark(#6b717c, #a4a8b0);
 
   /* Buttons */
   --base-color-button-background: light-dark(#e6e8ed, #33363d);
@@ -47,7 +47,7 @@ html {
   --base-color-button-border: light-dark(#d0d4db, #494d55);
 
   /* Text semantics */
-  --base-color-code-text: light-dark(#9a4e18, #ffbe85);
+  --base-color-code-text: light-dark(#704326, #e9bc91);
   --base-color-variable-text: light-dark(#7c3bb5, #c4a2f5);
   --base-color-mark-background: light-dark(#f5e56b, #efdb43);
 
@@ -185,7 +185,7 @@ a > :where(code, strong) {
 
 /* Control layout */
 
-:where(input:not([type='checkbox'], [type='radio'], [type='button'], [type='submit'], [type='reset']), select) {
+:where(input:not([type='hidden'], [type='checkbox'], [type='radio'], [type='button'], [type='submit'], [type='reset']), select, textarea) {
   display: block;
 }
 
@@ -288,7 +288,6 @@ a > :where(code, strong) {
 /* Textareas */
 
 :where(textarea) {
-  display: block;
   resize: vertical;
 }
 
@@ -297,8 +296,8 @@ a > :where(code, strong) {
 }
 
 :where(textarea:not([rows])) {
-  min-block-size: 2.5rem;
-  block-size: 8.75rem;
+  min-block-size: 2lh;
+  block-size: 6lh;
 }
 
 /* Selects */
@@ -447,6 +446,12 @@ a > :where(code, strong) {
 
 :where(input[type='file']:disabled)::file-selector-button {
   cursor: not-allowed;
+}
+
+/* Output */
+
+:where(output) {
+  font-variant-numeric: tabular-nums;
 }
 
 /* ==========================================================================
@@ -737,6 +742,14 @@ a > :where(code, strong) {
       opacity: 0;
     }
   }
+}
+
+/* ==========================================================================
+ * Hidden elements
+ * ========================================================================== */
+
+:where([hidden]:not([hidden='until-found' i])) {
+  display: none;
 }
 
 /* ==========================================================================
