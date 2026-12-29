@@ -87,7 +87,7 @@
     without referencing another element.
   </p>
 
-  <div class="card">
+  <browser-frame>
     <div class="demo-section">
       <div class="demo-source">
         <span class="demo-label">Value to copy</span>
@@ -98,10 +98,13 @@
     </div>
 
     <label class="demo-label" for="paste-value">Paste the copied text here</label>
-    <textarea id="paste-value" rows="2" placeholder="Paste here" autocomplete="off"></textarea>
+    <textarea id="paste-value" rows="3" placeholder="Paste here" autocomplete="off"></textarea>
+  </browser-frame>
 
+  <details>
+    <summary>Code sample</summary>
     <pre class="language-html"><code>&lt;clipboard-copy value="Hello, clipboard!"&gt;&lt;/clipboard-copy&gt;</code></pre>
-  </div>
+  </details>
 
   <!-- ✦✦✦ 🧩 DEMO: Copy text from an element ✦✦✦ -->
   <h3 id="example-text-content">Copy text from an element</h3>
@@ -112,7 +115,7 @@
     targets a <code>span</code> element using a data attribute.
   </p>
 
-  <div class="card">
+  <browser-frame>
     <div class="demo-section">
       <div class="demo-source">
         <span class="demo-label">Source element</span>
@@ -123,12 +126,15 @@
     </div>
 
     <label class="demo-label" for="paste-text-content">Paste the copied text here</label>
-    <textarea id="paste-text-content" rows="2" placeholder="Paste here" autocomplete="off"></textarea>
+    <textarea id="paste-text-content" rows="3" placeholder="Paste here" autocomplete="off"></textarea>
+  </browser-frame>
 
-    <pre class="language-html"><code>&lt;span data-element="span"&gt;The quick brown fox jumps over the lazy dog.&lt;/span&gt;
+  <details>
+    <summary>Code sample</summary>
+<pre class="language-html"><code>&lt;span data-element="span"&gt;The quick brown fox jumps over the lazy dog.&lt;/span&gt;
 
 &lt;clipboard-copy from="[data-element='span']"&gt;&lt;/clipboard-copy&gt;</code></pre>
-  </div>
+  </details>
 
   <!-- ✦✦✦ 🧩 DEMO: Copy a link URL ✦✦✦ -->
   <h3 id="example-anchor">Copy a link URL</h3>
@@ -139,7 +145,7 @@
     of its text content.
   </p>
 
-  <div class="card">
+  <browser-frame>
     <div class="demo-section">
       <div class="demo-source">
         <span class="demo-label">Source link</span>
@@ -151,12 +157,15 @@
     </div>
 
     <label class="demo-label" for="paste-anchor">Paste the copied URL here</label>
-    <textarea id="paste-anchor" rows="2" placeholder="Paste here" autocomplete="off"></textarea>
+    <textarea id="paste-anchor" rows="3" placeholder="Paste here" autocomplete="off"></textarea>
+  </browser-frame>
 
-    <pre class="language-html"><code>&lt;a id="source-link" href="https://github.com/"&gt;GitHub&lt;/a&gt;
+  <details>
+    <summary>Code sample</summary>
+<pre class="language-html"><code>&lt;a id="source-link" href="https://github.com/"&gt;GitHub&lt;/a&gt;
 
 &lt;clipboard-copy from="#source-link"&gt;&lt;/clipboard-copy&gt;</code></pre>
-  </div>
+  </details>
 
   <!-- ✦✦✦ 🧩 DEMO: Copy an input value ✦✦✦ -->
   <h3 id="example-input">Copy an input value</h3>
@@ -167,7 +176,7 @@
     how the copied value changes.
   </p>
 
-  <div class="card">
+  <browser-frame>
     <div class="demo-section">
       <div class="demo-source">
         <label class="demo-label" for="source-input">Source input</label>
@@ -178,13 +187,16 @@
     </div>
 
     <label class="demo-label" for="paste-input">Paste the copied text here</label>
-    <textarea id="paste-input" rows="2" placeholder="Paste here" autocomplete="off"></textarea>
+    <textarea id="paste-input" rows="3" placeholder="Paste here" autocomplete="off"></textarea>
+  </browser-frame>
 
-    <pre class="language-html"><code>&lt;label for="source-input"&gt;Source input&lt;/label&gt;
+  <details>
+    <summary>Code sample</summary>
+<pre class="language-html"><code>&lt;label for="source-input"&gt;Source input&lt;/label&gt;
 &lt;input id="source-input" type="text" value="Hello, world!"&gt;
 
 &lt;clipboard-copy from="#source-input"&gt;&lt;/clipboard-copy&gt;</code></pre>
-  </div>
+  </details>
 
   <!-- ✦✦✦ 🧩 DEMO: Copy a textarea value ✦✦✦ -->
   <h3 id="example-textarea">Copy a textarea value</h3>
@@ -195,7 +207,7 @@
     Try editing the text before copying.
   </p>
 
-  <div class="card">
+  <browser-frame>
     <div class="demo-section">
       <div class="demo-source">
         <label class="demo-label" for="source-textarea">Source textarea</label>
@@ -209,14 +221,17 @@ Third line</textarea>
 
     <label class="demo-label" for="paste-textarea">Paste the copied text here</label>
     <textarea id="paste-textarea" rows="3" placeholder="Paste here" autocomplete="off"></textarea>
+  </browser-frame>
 
-    <pre class="language-html"><code>&lt;label for="source-textarea"&gt;Source textarea&lt;/label&gt;
+  <details>
+    <summary>Code sample</summary>
+<pre class="language-html"><code>&lt;label for="source-textarea"&gt;Source textarea&lt;/label&gt;
 &lt;textarea id="source-textarea" rows="3"&gt;First line
 Second line
 Third line&lt;/textarea&gt;
 
 &lt;clipboard-copy from="#source-textarea"&gt;&lt;/clipboard-copy&gt;</code></pre>
-  </div>
+  </details>
 
   <!-- ✦✦✦ 🧩 DEMO: Copy a select value ✦✦✦ -->
   <h3 id="example-select">Copy a select value</h3>
@@ -233,7 +248,7 @@ Third line&lt;/textarea&gt;
     the first selected option is copied.
   </p>
 
-  <div class="card">
+  <browser-frame>
     <div class="demo-section">
       <div class="demo-source">
         <label class="demo-label" for="source-select">Source select</label>
@@ -248,9 +263,12 @@ Third line&lt;/textarea&gt;
     </div>
 
     <label class="demo-label" for="paste-select">Paste the copied value here</label>
-    <textarea id="paste-select" rows="2" placeholder="Paste here" autocomplete="off"></textarea>
+    <textarea id="paste-select" rows="3" placeholder="Paste here" autocomplete="off"></textarea>
+  </browser-frame>
 
-    <pre class="language-html"><code>&lt;label for="source-select"&gt;Source select&lt;/label&gt;
+  <details>
+    <summary>Code sample</summary>
+<pre class="language-html"><code>&lt;label for="source-select"&gt;Source select&lt;/label&gt;
 &lt;select id="source-select"&gt;
   &lt;option value="gr"&gt;Greece&lt;/option&gt;
   &lt;option value="it"&gt;Italy&lt;/option&gt;
@@ -258,7 +276,7 @@ Third line&lt;/textarea&gt;
 &lt;/select&gt;
 
 &lt;clipboard-copy from="#source-select"&gt;&lt;/clipboard-copy&gt;</code></pre>
-  </div>
+  </details>
 
   <!-- ✦✦✦ 🧩 DEMO: Customize feedback ✦✦✦ -->
   <h3 id="example-custom-feedback">Customize feedback</h3>
@@ -269,7 +287,7 @@ Third line&lt;/textarea&gt;
     inside the button for each state.
   </p>
 
-  <div class="card">
+  <browser-frame>
     <div class="demo-section">
       <div class="demo-source">
         <span class="demo-label">Value to copy</span>
@@ -284,14 +302,17 @@ Third line&lt;/textarea&gt;
     </div>
 
     <label class="demo-label" for="paste-custom-feedback">Paste the copied text here</label>
-    <textarea id="paste-custom-feedback" rows="2" placeholder="Paste here" autocomplete="off"></textarea>
+    <textarea id="paste-custom-feedback" rows="3" placeholder="Paste here" autocomplete="off"></textarea>
+  </browser-frame>
 
-    <pre class="language-html"><code>&lt;clipboard-copy value="Hello, clipboard!"&gt;
+  <details>
+    <summary>Code sample</summary>
+<pre class="language-html"><code>&lt;clipboard-copy value="Hello, clipboard!"&gt;
   &lt;span slot="copy"&gt;Copy text&lt;/span&gt;
   &lt;span slot="success"&gt;✓ Copied&lt;/span&gt;
   &lt;span slot="error"&gt;Copy failed&lt;/span&gt;
 &lt;/clipboard-copy&gt;</code></pre>
-  </div>
+  </details>
 
   <!-- ✦✦✦ 🧩 DEMO: Custom styling ✦✦✦ -->
   <h3 id="example-custom-styling">Custom styling</h3>
@@ -306,7 +327,7 @@ Third line&lt;/textarea&gt;
     to demonstrate the error feedback state.
   </p>
 
-  <div class="card">
+  <browser-frame>
     <div class="demo-section">
       <div class="demo-source">
         <span class="demo-label">Value to copy</span>
@@ -321,9 +342,12 @@ Third line&lt;/textarea&gt;
     </div>
 
     <label class="demo-label" for="paste-custom-styling">Paste the copied text here</label>
-    <textarea id="paste-custom-styling" rows="2" placeholder="Paste here" autocomplete="off"></textarea>
+    <textarea id="paste-custom-styling" rows="3" placeholder="Paste here" autocomplete="off"></textarea>
+  </browser-frame>
 
-    <pre class="language-html"><code>&lt;style&gt;
+  <details>
+    <summary>Code sample</summary>
+<pre class="language-html"><code>&lt;style&gt;
   .custom-copy::part(button) {
     background-color: #2563b8;
     color: #ffffff;
@@ -345,10 +369,8 @@ Third line&lt;/textarea&gt;
   &lt;span slot="copy"&gt;Trigger error&lt;/span&gt;
 &lt;/clipboard-copy&gt;</code></pre>
 
-    <p style="margin-block-end: 0;">
-      <small>Additional interaction styles are omitted for brevity.</small>
-    </p>
-  </div>
+    <p><small>Additional interaction styles are omitted for brevity.</small></p>
+  </details>
 
   <!-- ✦✦✦ 🧩 DEMO: Customize feedback duration ✦✦✦ -->
   <h3 id="example-feedback-duration">Customize feedback duration</h3>
@@ -364,7 +386,7 @@ Third line&lt;/textarea&gt;
     Clicking the button while feedback is displayed has no effect.
   </p>
 
-  <div class="card">
+  <browser-frame>
     <div class="demo-section">
       <div class="demo-source">
         <span class="demo-label">Value to copy</span>
@@ -375,10 +397,13 @@ Third line&lt;/textarea&gt;
     </div>
 
     <label class="demo-label" for="paste-feedback-duration">Paste the copied text here</label>
-    <textarea id="paste-feedback-duration" rows="2" placeholder="Paste here" autocomplete="off"></textarea>
+    <textarea id="paste-feedback-duration" rows="3" placeholder="Paste here" autocomplete="off"></textarea>
+  </browser-frame>
 
+  <details>
+    <summary>Code sample</summary>
     <pre class="language-html"><code>&lt;clipboard-copy value="Hello, clipboard!" feedback-duration="3000"&gt;&lt;/clipboard-copy&gt;</code></pre>
-  </div>
+  </details>
 
   <!-- ✦✦✦ 🧩 DEMO: Disable visual feedback ✦✦✦ -->
   <h3 id="example-no-feedback">Disable visual feedback</h3>
@@ -394,7 +419,7 @@ Third line&lt;/textarea&gt;
     console to see the dispatched events.
   </p>
 
-  <div class="card">
+  <browser-frame>
     <div class="demo-section">
       <div class="demo-source">
         <span class="demo-label">Value to copy</span>
@@ -405,10 +430,13 @@ Third line&lt;/textarea&gt;
     </div>
 
     <label class="demo-label" for="paste-no-feedback">Paste the copied text here</label>
-    <textarea id="paste-no-feedback" rows="2" placeholder="Paste here" autocomplete="off"></textarea>
+    <textarea id="paste-no-feedback" rows="3" placeholder="Paste here" autocomplete="off"></textarea>
+  </browser-frame>
 
+  <details>
+    <summary>Code sample</summary>
     <pre class="language-html"><code>&lt;clipboard-copy value="Hello, clipboard!" feedback-duration="0"&gt;&lt;/clipboard-copy&gt;</code></pre>
-  </div>
+  </details>
 
   <!-- ✦✦✦ 🧩 DEMO: Disabled state ✦✦✦ -->
   <h3 id="example-disabled">Disabled state</h3>
@@ -418,7 +446,7 @@ Third line&lt;/textarea&gt;
     from triggering a copy operation.
   </p>
 
-  <div class="card">
+  <browser-frame>
     <div class="demo-section">
       <div class="demo-source">
         <span class="demo-label">Value to copy</span>
@@ -427,8 +455,11 @@ Third line&lt;/textarea&gt;
 
       <clipboard-copy value="Hello, clipboard!" disabled></clipboard-copy>
     </div>
+  </browser-frame>
 
-    <pre class="language-html"><code>&lt;style&gt;
+  <details>
+    <summary>Code sample</summary>
+<pre class="language-html"><code>&lt;style&gt;
   clipboard-copy::part(button--disabled) {
     cursor: not-allowed;
     opacity: 0.6;
@@ -436,7 +467,7 @@ Third line&lt;/textarea&gt;
 &lt;/style&gt;
 
 &lt;clipboard-copy value="Hello, clipboard!" disabled&gt;&lt;/clipboard-copy&gt;</code></pre>
-  </div>
+  </details>
 
   <h2>License</h2>
   <p>Licensed under the <a href="https://github.com/georapbox/clipboard-copy-element/blob/main/LICENSE" target="_blank" rel="noreferrer noopener">MIT License</a>.</p>
